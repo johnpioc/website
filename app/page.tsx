@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { JSX } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { type Article, articlePath, formatArticleDate, readArticles } from "@/lib/articles";
 import { absoluteUrl, siteDescription, siteName } from "@/lib/site";
 
@@ -33,6 +34,16 @@ export default function Home(): JSX.Element {
         Software Engineer Intern at Atlassian and serve as President for the UQ
         Computing Society.
       </p>
+      <nav aria-label="Social profiles" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base">
+        <a href="https://au.linkedin.com/in/john-pioc" className="inline-flex items-center gap-2">
+          <FaLinkedin aria-hidden="true" focusable="false" className="size-4 shrink-0" />
+          LinkedIn
+        </a>
+        <a href="https://github.com/johnpioc" className="inline-flex items-center gap-2">
+          <FaGithub aria-hidden="true" focusable="false" className="size-4 shrink-0" />
+          GitHub
+        </a>
+      </nav>
 
       <section
         id="articles"
