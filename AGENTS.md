@@ -7,3 +7,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Type annotations
+
+- Explicitly annotate variable declarations, including constants and destructured bindings, even when TypeScript can infer the type.
+- Annotate function parameters and return types. Apply the same rule to React components, inline callbacks, and callbacks passed to array methods such as `map`, `filter`, `find`, and `sort`.
+- Reuse domain and library types where available. Use `unknown` for inputs that still need validation and JSDoc annotations in JavaScript files.

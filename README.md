@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# John Pioc’s website
 
-## Getting Started
+Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000).
 
-First, run the development server:
+## Writing an article
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Create a Markdown file under [content/articles](content/articles) using a lowercase filename with hyphens. For example, `cache-locality.md` becomes `/articles/cache-locality`. Keep the filename stable after publishing so existing links continue to work.
+
+```markdown
+---
+title: "Cache locality"
+description: "How access order changes the cost of reading a matrix."
+date: 2026-11-28
+---
+
+Start writing here.
+
+## Reading a matrix
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The title from the front matter is the page heading. Start body sections with `##`. The description appears on the homepage and in page metadata. Markdown supports fenced code blocks, tables and footnotes. For local images, put them in `public/images/` and reference them from Markdown with a path like `/images/cache-layout.png`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every `.md` file in the directory is included in the next build. The homepage lists articles by publication date, most recent first.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Building for production
 
-## Learn More
+Set `SITE_URL` in the deployment environment to the site’s public origin before running `npm run build`. For local testing, the variable can also go in `.env.local`. The build uses it for canonical URLs, social metadata URLs and the sitemap. Run `npm start` to serve the production build locally.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `npm run lint` and `npm test` to check the project. The tests use Node’s built-in runner with TypeScript support (Node 22.18 or later).
